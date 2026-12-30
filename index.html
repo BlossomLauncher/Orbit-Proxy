@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b12">
-  <title>Orbit — Web Browser</title>
+  <title>Orbit-Proxy</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -16,23 +16,13 @@
       <button class="rail-button" id="newTabRail" title="New tab" aria-label="New tab">＋</button>
       <div class="avatar">O</div>
     </aside>
-
     <main class="main">
       <header class="topbar">
-        <div class="brand">
-          <span class="brand-symbol">◉</span>
-          <span>orbit</span>
-          <span class="beta">BROWSER</span>
-        </div>
+        <div class="brand"><span class="brand-symbol">◉</span><span>Orbit-Proxy</span><span class="beta">BROWSER</span></div>
         <div class="window-actions"><span></span><span></span><span></span></div>
       </header>
-
       <section class="browser">
-        <div class="tabs-row">
-          <div class="tabs" id="tabs"></div>
-          <button class="add-tab" id="newTab" aria-label="New tab" title="New tab">＋</button>
-        </div>
-
+        <div class="tabs-row"><div class="tabs" id="tabs"></div><button class="add-tab" id="newTab" aria-label="New tab">＋</button></div>
         <div class="toolbar">
           <div class="nav-controls">
             <button class="tool-button" id="back" title="Back" aria-label="Back">←</button>
@@ -47,7 +37,6 @@
           </form>
           <button class="tool-button menu-button" id="fullscreen" title="Fullscreen" aria-label="Fullscreen">⛶</button>
         </div>
-
         <div class="viewport" id="viewport">
           <div class="welcome" id="welcome">
             <div class="welcome-orb">◉</div>
@@ -55,8 +44,7 @@
             <h1>Explore beyond<br><span>the ordinary.</span></h1>
             <p class="welcome-copy">A clean browsing space powered by Scramjet.</p>
             <form class="hero-search" id="heroForm">
-              <span>⌕</span>
-              <input id="heroAddress" autocomplete="off" placeholder="Search the web or enter a URL">
+              <span>⌕</span><input id="heroAddress" autocomplete="off" placeholder="Search the web or enter a URL">
               <button type="submit">Explore <b>→</b></button>
             </form>
             <div class="quick-links">
@@ -67,10 +55,7 @@
             <div class="engine-status"><i></i><span id="status">Starting Scramjet…</span></div>
           </div>
         </div>
-        <footer class="statusbar">
-          <span><i class="status-dot"></i> Scramjet engine</span>
-          <span>Wisp transport · encrypted WebSocket</span>
-        </footer>
+        <footer class="statusbar"><span><i class="status-dot"></i> Scramjet engine</span><span>Wisp transport · WebSocket</span></footer>
       </section>
     </main>
   </div>

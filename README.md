@@ -1,43 +1,30 @@
-# Orbit — Scramjet + Wisp browser
+# Orbit-Proxy
 
-A small browser-style frontend using Scramjet for proxied page rendering and the official `@mercuryworkshop/proxy-bootstrap` server integration for runtime assets and Wisp WebSocket routing.
+A flat-root Scramjet browser starter with Wisp WebSocket routing.
 
-## Requirements
+## GitHub file layout
 
-- Node.js 22 or newer
-- npm
-- A host that supports a persistent Node.js process and WebSocket upgrades
+Keep all six files in the repository root:
 
-## Run locally
+- `package.json`
+- `server.js`
+- `index.html`
+- `app.js`
+- `style.css`
+- `README.md`
 
-```bash
-npm install
-npm start
-```
+Do not put the website files in a `public` folder.
 
-Open http://localhost:3030
+## Deploy
 
-For development with automatic server restarts:
+Use a Node.js host that supports WebSocket upgrades and persistent services.
 
-```bash
-npm run dev
-```
+- Build command: `npm install`
+- Start command: `npm start`
+- Node.js: 22 or newer
 
-## How the integration works
+The `@mercuryworkshop/proxy-bootstrap` server integration serves `/bootstrap-init.js` and the Scramjet runtime assets, handles proxy requests, and routes Wisp WebSocket upgrades. The browser page calls `initBootstrap()` to initialize the client.
 
-- `server.js` calls `bootstrap({ transport: "libcurl", wispPath: "/wisp/" })`.
-- The returned `routeRequest` serves Scramjet's runtime and service-worker assets.
-- The returned `routeUpgrade` handles WebSocket upgrades, including the Wisp endpoint.
-- `public/app.js` calls `window.initBootstrap(...)`, waits for the controller, creates Scramjet frames, and navigates them.
+## Notes
 
-This is a starter project. Some websites may not work inside an embedded proxy frame because of their own security policies, login restrictions, DRM, or browser compatibility.
-
-## Deployment
-
-Deploy to a Node.js host that supports WebSockets. Do not deploy this as a static-only site (for example, a plain GitHub Pages site): the Wisp WebSocket server and Scramjet request handler need a running Node server.
-
-Set the host's start command to `npm start`. If the platform supplies a `PORT` environment variable, the server uses it automatically.
-
-## Responsible operation
-
-Only use the proxy with websites and content you are allowed to access. Add appropriate usage limits, monitoring, and abuse protections before making a public service available.
+This is a starter project, not a guarantee that every website will work in a proxied frame. Some sites block embedding or have login, DRM, or browser compatibility restrictions. Before making a public proxy, add reasonable usage limits, monitoring, and an abuse-reporting process.
