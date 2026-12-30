@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>Orbit — Web Browser</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand-mark">O</div>
+      <button class="rail-button active" title="Browser" aria-label="Browser">▣</button>
+      <div class="rail-spacer"></div>
+      <button class="rail-button" id="newTabRail" title="New tab" aria-label="New tab">＋</button>
+      <div class="avatar">O</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-symbol">◉</span>
+          <span>orbit</span>
+          <span class="beta">BROWSER</span>
+        </div>
+        <div class="window-actions"><span></span><span></span><span></span></div>
+      </header>
+
+      <section class="browser">
+        <div class="tabs-row">
+          <div class="tabs" id="tabs"></div>
+          <button class="add-tab" id="newTab" aria-label="New tab" title="New tab">＋</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="nav-controls">
+            <button class="tool-button" id="back" title="Back" aria-label="Back">←</button>
+            <button class="tool-button" id="forward" title="Forward" aria-label="Forward">→</button>
+            <button class="tool-button" id="reload" title="Reload" aria-label="Reload">↻</button>
+            <button class="tool-button home-button" id="home" title="Home" aria-label="Home">⌂</button>
+          </div>
+          <form class="address-form" id="addressForm">
+            <span class="lock">⌕</span>
+            <input id="address" autocomplete="off" spellcheck="false" placeholder="Search or enter a website address">
+            <button class="go-button" type="submit">Go</button>
+          </form>
+          <button class="tool-button menu-button" id="fullscreen" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+        </div>
+
+        <div class="viewport" id="viewport">
+          <div class="welcome" id="welcome">
+            <div class="welcome-orb">◉</div>
+            <p class="eyebrow">YOUR WEB, YOUR SPACE</p>
+            <h1>Explore beyond<br><span>the ordinary.</span></h1>
+            <p class="welcome-copy">A clean browsing space powered by Scramjet.</p>
+            <form class="hero-search" id="heroForm">
+              <span>⌕</span>
+              <input id="heroAddress" autocomplete="off" placeholder="Search the web or enter a URL">
+              <button type="submit">Explore <b>→</b></button>
+            </form>
+            <div class="quick-links">
+              <button data-url="https://www.wikipedia.org">Wikipedia</button>
+              <button data-url="https://www.example.com">Example</button>
+              <button data-url="https://www.mozilla.org">Mozilla</button>
+            </div>
+            <div class="engine-status"><i></i><span id="status">Starting Scramjet…</span></div>
+          </div>
+        </div>
+        <footer class="statusbar">
+          <span><i class="status-dot"></i> Scramjet engine</span>
+          <span>Wisp transport · encrypted WebSocket</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+  <script src="/bootstrap-init.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
